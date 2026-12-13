@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: nrxss-puc6v
+created: 2026-12-13T20:36:39+01:00
