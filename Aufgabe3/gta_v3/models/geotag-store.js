@@ -28,9 +28,8 @@ class InMemoryGeoTagStore{
         this.geoTags = [];
     }
 
-    addGeoTag(geotag, test) {
+    addGeoTag(geotag) {
         this.geoTags.push(geotag);
-        this.test = test;
     }
 
     removeGeoTag(geotag) {
