@@ -12,7 +12,7 @@
  * 
  */
 
-const GeoTag = requiere('./geotag');
+const GeoTag = require('./geotag');
 
 class GeoTagExamples {
     /**
@@ -32,6 +32,12 @@ class GeoTagExamples {
             ['Building B', 49.016843, 8.391372, '#campus'],
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
+    }
+
+    static populateStore(store) {
+        for (const [name, latitude, longitude, hashtag] of this.tagList) {
+            store.addGeoTag(new GeoTag(latitude, longitude, name, hashtag));
+        }
     }
 }
 
