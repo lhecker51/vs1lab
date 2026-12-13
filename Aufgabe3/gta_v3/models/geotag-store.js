@@ -28,8 +28,9 @@ class InMemoryGeoTagStore{
         this.geoTags = [];
     }
 
-    addGeoTag(geotag) {
+    addGeoTag(geotag, test) {
         this.geoTags.push(geotag);
+        this.test = test;
     }
 
     removeGeoTag(geotag) {
@@ -37,6 +38,11 @@ class InMemoryGeoTagStore{
         if (index > -1) {
             this.geoTags.splice(index, 1);
         }
+    }
+
+    getNearbyGeoTags(location) {
+        let latitude = location.latitude;
+        let longitude = location.longitude;
     }
 
 }
