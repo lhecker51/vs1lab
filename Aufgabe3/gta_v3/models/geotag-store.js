@@ -24,19 +24,18 @@
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
 class InMemoryGeoTagStore{
+        #geoTags = [];
+
     constructor() {
-        this.geoTags = [];
+        this.#geoTags = [];
     }
 
     addGeoTag(geotag) {
         this.geoTags.push(geotag);
     }
 
-    removeGeoTag(geotag) {
-        const index = this.geoTags.indexof(geotag);
-        if (index > -1) {
-            this.geoTags.splice(index, 1);
-        }
+    removeGeoTag(name) {
+        this.#geoTags = this.#geoTags.filter(geotag => geotag.name !== name);
     }
 
     getNearbyGeoTags(location) {
