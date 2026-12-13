@@ -23,15 +23,19 @@
  * - The proximity constrained is the same as for 'getNearbyGeoTags'.
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
+
+const GeoTagExamples = require('./geotag-examples');
+
 class InMemoryGeoTagStore{
         #geoTags = [];
 
     constructor() {
-        this.#geoTags = [];
+        //wenn ein geotagstore objekt initiiert wird
+        GeoTagExamples.populateStore(this);
     }
 
     addGeoTag(geotag) {
-        this.geoTags.push(geotag);
+        this.#geoTags.push(geotag);
     }
 
     removeGeoTag(name) {
@@ -39,8 +43,25 @@ class InMemoryGeoTagStore{
     }
 
     getNearbyGeoTags(location) {
-        let latitude = location.latitude;
-        let longitude = location.longitude;
+        const latitude = parseFloat(location.latitude);
+        const longitude = parseFloat(location.longitude);
+
+        /* eigenen standard wert für radius festlegen, z.B. 0.1 */
+        const radius = 0.1;
+        
+        return this.#geoTags.filter(geotag => {
+            let distance = Math.sqrt(Math.pow(geotag.latitude - latitude, 2) + Math.pow(geotag.longitude - longitude, 2));
+            return distance <= radius;
+        });
+    }
+    
+    searchNearbyGeoTags(location, keyword) {
+        const nearestGeoTags = this.getNearbyGeoTags(location);
+
+        return nearestGeoTags.filter(geotag => {
+            let matchingGeoTag = geotag.name.toLowerCase().includes(keyword.toLowerCase()) || geotag.hashtag.toLowerCase().includes(keyword.toLowerCase());
+            return matchingGeoTag;
+        })
     }
 
 }
