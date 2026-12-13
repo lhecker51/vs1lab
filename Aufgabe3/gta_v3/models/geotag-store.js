@@ -24,8 +24,20 @@
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
 class InMemoryGeoTagStore{
+    constructor() {
+        this.geoTags = [];
+    }
 
-    // TODO: ... your code here ...
+    addGeoTag(geotag) {
+        this.geoTags.push(geotag);
+    }
+
+    removeGeoTag(geotag) {
+        const index = this.geoTags.indexof(geotag);
+        if (index > -1) {
+            this.geoTags.splice(index, 1);
+        }
+    }
 
 }
 
