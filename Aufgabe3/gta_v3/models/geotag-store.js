@@ -23,11 +23,15 @@
  * - The proximity constrained is the same as for 'getNearbyGeoTags'.
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
+
+const GeoTagExamples = require('./geotag-examples');
+
 class InMemoryGeoTagStore{
         #geoTags = [];
 
     constructor() {
-        this.#geoTags = [];
+        //wenn ein geotagstore objekt initiiert wird
+        GeoTagExamples.populateStore(this);
     }
 
     addGeoTag(geotag) {
@@ -53,7 +57,7 @@ class InMemoryGeoTagStore{
     
     searchNearbyGeoTags(location, keyword) {
         const nearestGeoTags = this.getNearbyGeoTags(location);
-        
+
         return nearestGeoTags.filter(geotag => {
             let matchingGeoTag = geotag.name.toLowerCase().includes(keyword.toLowerCase()) || geotag.hashtag.toLowerCase().includes(keyword.toLowerCase());
             return matchingGeoTag;

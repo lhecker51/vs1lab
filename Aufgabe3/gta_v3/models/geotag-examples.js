@@ -11,6 +11,9 @@
  * TODO: populate your InMemoryGeoTagStore with these tags
  * 
  */
+
+const GeoTag = requiere('./geotag');
+
 class GeoTagExamples {
     /**
      * Provides some geoTag data
