@@ -31,6 +31,8 @@ const GeoTag = require('../models/geotag');
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const geoTagStore = new GeoTagStore();
+
 /**
  * Route '/' for HTTP 'GET' requests.
  * (http://expressjs.com/de/4x/api.html#app.get.method)
@@ -42,7 +44,7 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', { taglist: [], latitude: '', longitude: '' })
 });
 
 /**
@@ -60,7 +62,24 @@ router.get('/', (req, res) => {
  * by radius around a given location.
  */
 
-// TODO: ... your code here ...
+
+router.post('/tagging', (req, res) => {
+  const { latitude, longitude, name, hashtag } = req.body;
+
+  // Neuen GeoTag erstellen und speichern
+  const newGeoTag = new GeoTag(latitude, longitude, name, hashtag);
+  geoTagStore.addGeoTag(newGeoTag);
+
+  // Alle GeoTags im Umkreis des neu erstellten Tags suchen
+  const nearbyTags = geoTagStore.getNearbyGeoTags(newGeoTag);
+
+  // Template mit den gefundenen Tags und den aktuellen Koordinaten rendern
+  res.render('index', {
+    taglist: nearbyTags,
+    latitude: latitude,
+    longitude: longitude
+  });
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -78,6 +97,21 @@ router.get('/', (req, res) => {
  * by radius and keyword.
  */
 
-// TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+  const { latitude, longitude, searchterm } = req.body;
+  const location = { latitude, longitude };
+
+  // Falls ein Suchbegriff eingegeben wurde, nach Umkreis + Keyword filtern, sonst nur nach Umkreis
+  const foundTags = searchterm
+    ? geoTagStore.searchNearbyGeoTags(location, searchterm)
+    : geoTagStore.getNearbyGeoTags(location);
+
+  // Template mit den Suchergebnissen und den aktuellen Koordinaten rendern
+  res.render('index', {
+    taglist: foundTags,
+    latitude: latitude,
+    longitude: longitude
+  });
+});
 
 module.exports = router;
